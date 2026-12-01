@@ -12,7 +12,11 @@ public class Actor : Entity
     public bool shooting;
     public bool isMoving;
     protected Vector2f originalPosition;
-    
+
+    protected List<Bullet> bullets = new List<Bullet>();
+
+    public float bulletX { get; set; }
+    public float bulletY { get; set; }
     
     protected static Vector2f ToVectorX(int dirX)
     {
@@ -47,6 +51,16 @@ public class Actor : Entity
         directionX = PickDirectionX(scene);
         directionY = PickDirectionY(scene);
         Position += ToVectorX(directionX) * (speed * deltaTime) + ToVectorY(directionY) * (speed * deltaTime);
+
+        for (int i = bullets.Count - 1; i >= 0; i--)
+        {
+            if (bullets[i].bulletY < 0 || bullets[i].bulletY > 950 ||
+                bullets[i].bulletX < 0 || bullets[i].bulletX > 950)
+            {
+                bullets.RemoveAt(i);
+
+            }
+        }
     }
 
     public override void Render(RenderTarget target)
@@ -56,5 +70,11 @@ public class Actor : Entity
     protected void Reset()
     {
         Position = originalPosition;
+    }
+
+    public virtual void Shoot(string ownertag)
+    {
+        Bullet bullet = new Bullet(ownertag,  bulletX, bulletY);
+        bullets.Add(bullet);
     }
 }

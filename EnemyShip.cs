@@ -18,7 +18,7 @@ public class EnemyShip : Actor
         sprite.TextureRect = new IntRect(144, 156, 104, 84);
         sprite.Origin = new Vector2f(52,42);
         Explosions = new Explosion();
-        Bullet = new Bullet("enemyBullet");
+        /*Bullet = new Bullet("enemyBullet");*/
         originalPosition = new Vector2f(new Random().Next(10,890), -50);
     }
     
@@ -44,7 +44,7 @@ public class EnemyShip : Actor
                 Random random = new Random();
                 if (random.Next(0, 100) < 60)
                 {
-                    Bullet.EnemyBullet(scene,this, "enemyBullet");
+                    /*Bullet.EnemyBullet(scene,this, "enemyBullet");*/
                 }
             }
             Position = MathF.Floor(Position.Y) switch

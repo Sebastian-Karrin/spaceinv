@@ -12,11 +12,16 @@ public class Bullet : Actor
     public float eX;
     public float ebDir;
     
-    public Bullet(string ownertag) : base()
+    public float bulletX { get; set; }
+    public float bulletY { get; set; }
+    
+    public Bullet(string ownertag, float bX, float bY) : base()
     {
         sprite.TextureRect = new IntRect(856, 421, 9, 54);
         ownerTag = ownertag;
-      
+
+        bulletX = bX;
+        bulletY = bY;
     }
 
     public override void Create(Scene scene)
@@ -27,12 +32,11 @@ public class Bullet : Actor
     public override void Update(Scene scene, float deltaTime)
     {
         base.Update(scene, deltaTime);
-        if (ownerTag == "playerBullet")
-        {
-            var newHPos = sprite.Position;
-            sprite.Position += new Vector2f(0,-1) * deltaTime * bulletSpeed;
-            newHPos = sprite.Position;
-        }
+        var newEpos= sprite.Position;
+        sprite.Position += new Vector2f(bulletX, bulletY) * deltaTime * bulletSpeed;
+        newEpos = sprite.Position;
+        
+        
 
         if (ownerTag == "enemyBullet")
         {
@@ -54,20 +58,20 @@ public class Bullet : Actor
     public void HeroBullet(Scene scene,HeroShip heroShip, string tag)
     {
         ownerTag = tag;
-        Bullet hbullet1 = new Bullet("playerBullet");
+       /* Bullet hbullet1 = new Bullet("playerBullet");
         Bullet hbullet2 = new Bullet("playerBullet");
         scene.Spawn(hbullet1);
         scene.Spawn(hbullet2);
         hbullet1.Position = new Vector2f(heroShip.Position.X - 30, heroShip.Position.Y + 10);
-        hbullet2.Position = new Vector2f(heroShip.Position.X + 30, heroShip.Position.Y + 10);
+        hbullet2.Position = new Vector2f(heroShip.Position.X + 30, heroShip.Position.Y + 10);*/
         
     }
     public void EnemyBullet(Scene scene, EnemyShip enemyShip, string tag)
     {
         ownerTag = tag;
-        Bullet ebullet = new Bullet("enemyBullet");
+        /*Bullet ebullet = new Bullet("enemyBullet");
         scene.Spawn(ebullet);
-        ebullet.Position = new Vector2f(enemyShip.Position.X, enemyShip.Position.Y);
+        ebullet.Position = new Vector2f(enemyShip.Position.X, enemyShip.Position.Y);*/
     }
 
     public void EnemyBulletVel(float deltaTime)

@@ -22,7 +22,7 @@ public class HeroShip : Actor
         sprite.Origin = new Vector2f(56, 38);
         originalPosition = new Vector2f(450, 450);
         speed = 300.0f;
-        Bullets = new Bullet("playerBullet");
+        /*Bullets = new Bullet("playerBullet");*/
     }
     
     public override void Create(Scene scene)
@@ -45,7 +45,7 @@ public class HeroShip : Actor
             if (Keyboard.IsKeyPressed(Keyboard.Key.Space) && bulletTimer < 0.25)
             {
                 bulletTimer = 0.5f;
-                Bullets.HeroBullet(scene, this, "playerBullet");
+                /*Bullets.HeroBullet(scene, this, "playerBullet");*/
             }
 
             if (immunityTimer > 0.0f) sprite.Color = new Color(255, 255, 255,50);
@@ -134,5 +134,10 @@ public class HeroShip : Actor
             scoreClock.Restart();
         }
     }
-    
+
+    public override void Shoot(string ownertag)
+    {
+        ownertag = "playerBullet";
+        base.Shoot(ownertag);
+    }
 }
