@@ -15,13 +15,15 @@ public class HeroShip : Actor
     private float immunityTimer;
     public Clock scoreClock;
     private float stopper = 0.2f;
+    private Vector2f moveInput;
+    private bool outOfBounds;
     
     public HeroShip() : base()
     {
         sprite.TextureRect = new IntRect(112, 792, 112, 76);
         sprite.Origin = new Vector2f(56, 38);
         originalPosition = new Vector2f(450, 450);
-        speed = 300.0f;
+        speed = 200.0f;
         /*Bullets = new Bullet("playerBullet");*/
     }
     
@@ -38,6 +40,7 @@ public class HeroShip : Actor
     {
         if (!scene.gameOver)
         {
+            Move(deltaTime);
             bulletTimer = MathF.Max(bulletTimer - deltaTime, 0.0f);
             immunityTimer = MathF.Max(immunityTimer - deltaTime, 0.0f);
 
@@ -68,6 +71,7 @@ public class HeroShip : Actor
         scene.ScoreGained -= OnGainScore;
     }
     
+ /*   
     protected override int PickDirectionX(Scene scene)
     {
         int dirX = directionX;
@@ -108,7 +112,7 @@ public class HeroShip : Actor
         }
         return dirY;
     }
-
+*/
     protected override void CollideWith(Scene scene, Entity e)
     {
         if (e is EnemyShip)
@@ -139,5 +143,32 @@ public class HeroShip : Actor
     {
         ownertag = "playerBullet";
         base.Shoot(ownertag);
+    }
+
+    protected override void Move(float deltaTime)
+    {
+        base.Move(deltaTime);
+        
+        if (Keyboard.IsKeyPressed(Keyboard.Key.A))
+        {
+            velocity.X = -1.0f;
+        }
+        else if (Keyboard.IsKeyPressed(Keyboard.Key.D))
+        {
+            velocity.X = 1.0f;
+        }
+        else if (Keyboard.IsKeyPressed(Keyboard.Key.W))
+        {
+            velocity.Y = -1.0f;
+        }
+        else if (Keyboard.IsKeyPressed(Keyboard.Key.S))
+        {
+            velocity.Y = 1.0f;
+        }
+        else
+        {
+            velocity.X = 0.0f;
+            velocity.Y = 0.0f;
+        }
     }
 }

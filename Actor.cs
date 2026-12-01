@@ -47,6 +47,7 @@ public class Actor : Entity
 
     public override void Update(Scene scene, float deltaTime)
     {
+        Move(deltaTime);
         base.Update(scene, deltaTime);
         directionX = PickDirectionX(scene);
         directionY = PickDirectionY(scene);
@@ -76,5 +77,30 @@ public class Actor : Entity
     {
         Bullet bullet = new Bullet(ownertag,  bulletX, bulletY);
         bullets.Add(bullet);
+    }
+
+    protected virtual void Move(float deltaTime)
+    {
+        var newPos = sprite.Position;
+        newPos += velocity * deltaTime * speed;
+        switch (sprite.Position.X)
+        {
+            case  844:
+                sprite.Position = newPos;
+                break;
+            case > 56:
+                sprite.Position = newPos;
+                break;
+        }
+        switch (sprite.Position.Y)
+        {
+            case < 862:
+                sprite.Position = newPos;
+                break;
+            case > 38:
+                sprite.Position = newPos;
+                break;
+        }
+        
     }
 }
